@@ -1,0 +1,29 @@
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+  - checkout: self
+    displayName: 'Checkout GitHub repository'
+
+  - script: |
+      echo "======================================"
+      echo "       AKS Learning CI Pipeline"
+      echo "======================================"
+      echo "Repository : $(Build.Repository.Name)"
+      echo "Branch     : $(Build.SourceBranch)"
+      echo "Commit     : $(Build.SourceVersion)"
+      echo "Build ID   : $(Build.BuildId)"
+    displayName: 'Show build information'
+
+  - script: |
+      echo "Repository contents:"
+      find . -maxdepth 2 -type f | sort | head -100
+    displayName: 'Inspect repository'
+
+  - script: |
+      echo "CI pipeline completed successfully"
+    displayName: 'CI complete'
